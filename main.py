@@ -23,11 +23,7 @@ giga = GigaChat(credentials="MDE5YzlmMWQtNzgwZC03YTAxLWI2NzgtYzYzZDM0ZDU3YjYxOmM
 TOKEN = os.environ['TOKEN_HaHbot']
 bot = telebot.TeleBot(TOKEN)
 
-
 @bot.message_handler()
-def handler_start(msg):
-    bot.register_next_step_handler_by_chat_id(msg.chat.id, register_response)
-
 def register_response(msg: types.Message):
     user_text = msg.text
     prompt = f'''Ты — помощник, который преобразует вопросы на русском языке в SQL-запросы к базе данных PostgreSQL.
