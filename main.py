@@ -1,3 +1,4 @@
+
 import os
 import telebot
 from telebot import types
@@ -23,9 +24,8 @@ TOKEN = os.environ['TOKEN_HaHbot']
 bot = telebot.TeleBot(TOKEN)
 
 
-@bot.message_handler(commands=["start"])
+@bot.message_handler()
 def handler_start(msg):
-    bot.send_message(msg.chat.id, 'введи запрос')
     bot.register_next_step_handler_by_chat_id(msg.chat.id, register_response)
 
 def register_response(msg: types.Message):
